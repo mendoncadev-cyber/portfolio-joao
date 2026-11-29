@@ -44,16 +44,7 @@ Para gerar a versão de produção:
 npm run build
 ```
 
-## Configuração dos links
 
-Antes de publicar, preencha no topo de `src/App.jsx`:
-
-- `GITHUB_URL`
-- `EMAIL`
-
-Links vazios ficam ocultos automaticamente. O `LINKEDIN_URL` já está configurado.
-
-A foto de perfil está em `public/foto-perfil.jpg`.
 
 ## Desenvolvimento contínuo
 
