@@ -1,51 +1,37 @@
 # João Gabriel — Portfólio
 
-Portfólio pessoal desenvolvido com **React + Vite** para apresentar meus projetos, estudos e evolução na área de tecnologia, transformando ideias em experiências digitais.
+Portfólio pessoal em React + Vite, com navegação responsiva, modo claro/escuro, seção de projetos/insights, GitHub dinâmico e área de estudos em cibersegurança.
 
-## Sobre
-
-Sou estudante do último período do curso técnico em Informática para Internet e estou construindo minha experiência por meio de projetos próprios.
-
-Atualmente, meu foco está em:
-
-- Desenvolvimento Web
-- React e JavaScript
-- Cibersegurança
-- Inteligência Artificial
-
-## Tecnologias
-
-- React
-- Vite
-- JavaScript
-- HTML5
-- CSS3
-
-## Insights
-
-A antiga seção "Projetos" virou **Insights**: cada projeto é apresentado pela ideia que o originou (observação, ideia e o que foi construído).
-
-- Conecta Cuidado
-- Biblioteca Livre
-- Destrava Dívidas
-
-Para adicionar um novo insight, inclua um objeto no array `insights` em `src/App.jsx`.
-
-## Como executar
+## Rodar localmente
 
 ```bash
 npm install
 npm run dev
 ```
 
-Para gerar a versão de produção:
+## Verificar antes de publicar
 
 ```bash
+npm run lint
 npm run build
 ```
 
+## Publicar mantendo o domínio Vercel atual
 
+Se este projeto já está conectado ao GitHub e Vercel, atualize o mesmo repositório (não crie outro):
 
-## Desenvolvimento contínuo
+```bash
+git status
+git remote -v
+git add .
+git commit -m "feat: atualiza portfolio com github e cyber"
+git push
+```
 
-Este portfólio não é um projeto final: ele acompanha minha evolução como desenvolvedor. Novos projetos, estudos e melhorias serão adicionados ao longo do tempo.
+O Vercel normalmente inicia um novo deploy automaticamente após o push e mantém o mesmo domínio associado ao projeto. Não apague nem recrie o projeto na Vercel.
+
+## GitHub
+
+Perfil: https://github.com/mendoncadev-cyber
+
+A seção GitHub do site consulta a API pública do GitHub para mostrar os repositórios recentes. Se a API estiver indisponível ou atingir limite, aparece uma mensagem e o link para o perfil continua funcionando.
