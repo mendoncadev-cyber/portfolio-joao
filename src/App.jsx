@@ -6,12 +6,14 @@ import "./App.css";
 /*  Links vazios ficam ocultos automaticamente (nada de link quebrado). */
 /* ------------------------------------------------------------------ */
 const LINKEDIN_URL = "https://www.linkedin.com/in/jo%C3%A3o-gabriel-21173b435/";
-const GITHUB_URL = ""; // ex.: "https://github.com/seu-usuario"
+const GITHUB_URL = "https://github.com/mendoncadev-cyber";
 const EMAIL = ""; // ex.: "voce@email.com"
 
 const NAV = [
   { id: "sobre", label: "Sobre" },
   { id: "stack", label: "Stack" },
+  { id: "github", label: "GitHub" },
+  { id: "cyber", label: "Cyber Lab" },
   { id: "insights", label: "Insights" },
   { id: "processo", label: "Processo" },
   { id: "contato", label: "Contato" },
@@ -67,7 +69,7 @@ const insights = [
 
 const stack = [
   { grupo: "Construo com", itens: ["React", "JavaScript", "HTML5", "CSS3", "Vite"] },
-  { grupo: "Estudando agora", itens: ["Cibersegurança", "Inteligência Artificial", "APIs", "Git e GitHub"] },
+  { grupo: "Estudando agora", itens: ["Cibersegurança", "Redes e protocolos", "Linux", "Fundamentos de segurança", "APIs", "Git e GitHub"] },
 ];
 
 const interesses = [
@@ -79,7 +81,7 @@ const interesses = [
   {
     icon: "shield",
     titulo: "Cibersegurança",
-    texto: "Redes, segurança da informação e vulnerabilidades: o caminho para construir aplicações mais seguras.",
+    texto: "Estudando fundamentos, redes, Linux e segurança de aplicações. Quero aprender a identificar riscos e ajudar a construir sistemas mais seguros, sempre em ambientes autorizados.",
   },
   {
     icon: "brain",
@@ -326,6 +328,10 @@ function App() {
   const [menuAberto, setMenuAberto] = useState(false);
   const [ativo, setAtivo] = useState(0);
   const [secaoAtiva, setSecaoAtiva] = useState("");
+  const [repos, setRepos] = useState([]);
+  const [reposLoading, setReposLoading] = useState(true);
+  const [reposError, setReposError] = useState(false);
+  const [cyberOpen, setCyberOpen] = useState(-1);
   const tabRefs = useRef([]);
 
   useEffect(() => {
@@ -335,6 +341,24 @@ function App() {
       /* sem storage: tudo bem */
     }
   }, [darkMode]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("https://api.github.com/users/mendoncadev-cyber/repos?sort=updated&per_page=6")
+      .then((response) => {
+        if (!response.ok) throw new Error("GitHub API indisponível");
+        return response.json();
+      })
+      .then((data) => {
+        if (cancelled) return;
+        setRepos(data.filter((repo) => !repo.fork).slice(0, 6));
+        setReposLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) { setReposError(true); setReposLoading(false); }
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     const alvos = NAV.map((item) => document.getElementById(item.id)).filter(Boolean);
@@ -444,9 +468,7 @@ function App() {
             </h1>
 
             <p className="hero-text">
-              Sou <strong>João Gabriel</strong>, estudante de Informática para Internet e
-              desenvolvedor web em formação. Antes de escrever código, procuro o insight por trás
-              da ideia. Depois, construo com <strong>React, JavaScript, HTML, CSS e Vite</strong>.
+              Sou <strong>João Gabriel</strong>, estudante de Informática para Internet e desenvolvedor web em formação, com foco crescente em <strong>cibersegurança</strong>. Construo projetos com React e JavaScript e estudo fundamentos de segurança, redes e Linux.
             </p>
 
             <div className="hero-buttons">
@@ -490,7 +512,7 @@ function App() {
             </div>
             <figcaption>
               <strong>João Gabriel</strong>
-              <span>Último período do Técnico em Informática para Internet</span>
+              <span>Estudante de Desenvolvimento Web e Cibersegurança</span>
             </figcaption>
           </figure>
         </section>
@@ -527,11 +549,11 @@ function App() {
                 </div>
                 <div>
                   <dt>Foco atual</dt>
-                  <dd>Desenvolvimento web com React</dd>
+                  <dd>Desenvolvimento web + fundamentos de segurança</dd>
                 </div>
                 <div>
                   <dt>Em estudo</dt>
-                  <dd>Cibersegurança e inteligência artificial</dd>
+                  <dd>Cibersegurança: redes, Linux e segurança de aplicações</dd>
                 </div>
               </dl>
             </div>
@@ -573,6 +595,46 @@ function App() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* GITHUB ---------------------------------------------------- */}
+        <section className="section github-section" id="github">
+          <div className="wrap">
+            <div className="section-heading github-heading">
+              <p className="eyebrow">Código aberto · prática · evolução</p>
+              <h2>O que estou construindo.</h2>
+              <p className="section-lead">Meu GitHub é o espaço onde projetos, experimentos e meu aprendizado ficam registrados.</p>
+            </div>
+            <div className="github-banner">
+              <div className="github-mark"><Icon name="github" size={34} /></div>
+              <div className="github-banner-copy"><span className="github-handle">@mendoncadev-cyber</span><p>Veja meus repositórios, acompanhe meu progresso e explore o código.</p></div>
+              <a className="button primary" href={GITHUB_URL} target="_blank" rel="noreferrer">Abrir GitHub <Icon name="arrow" size={17}/></a>
+            </div>
+            <div className="repo-grid">
+              {reposLoading && <div className="repo-state">Carregando repositórios públicos…</div>}
+              {reposError && <div className="repo-state">Não consegui carregar os repositórios agora. Acesse meu perfil para ver os projetos atualizados.<a href={GITHUB_URL} target="_blank" rel="noreferrer">Abrir perfil no GitHub ↗</a></div>}
+              {!reposLoading && !reposError && repos.length === 0 && <div className="repo-state">Ainda não há repositórios públicos para mostrar. Confira meu perfil no GitHub.</div>}
+              {repos.map((repo) => <a className="repo-card" href={repo.html_url} target="_blank" rel="noreferrer" key={repo.id}>
+                <div className="repo-card-top"><Icon name="github" size={19}/><span className="repo-visibility">Public</span></div>
+                <h3>{repo.name}</h3><p>{repo.description || "Projeto e experimento de desenvolvimento."}</p>
+                <div className="repo-meta"><span>{repo.language || "Código"}</span><span>★ {repo.stargazers_count}</span><span>Forks {repo.forks_count}</span></div>
+              </a>)}
+            </div>
+          </div>
+        </section>
+
+        {/* CYBER LAB ------------------------------------------------ */}
+        <section className="section cyber-section" id="cyber">
+          <div className="wrap">
+            <div className="section-heading"><p className="eyebrow">Estudos em andamento</p><h2>Desenvolvimento com olhar de segurança.</h2><p className="section-lead">Estou construindo minha base em cibersegurança por etapas. Aqui está o que estou estudando e quero praticar em laboratórios e ambientes autorizados.</p></div>
+            <div className="cyber-grid">
+              {[{title:"Fundamentos",tag:"Base",desc:"Conceitos de segurança da informação, confidencialidade, integridade, disponibilidade, riscos e boas práticas.",details:"Entender conceitos, modelos de ameaça, proteção de dados, autenticação e hábitos de segurança."},{title:"Redes",tag:"Infraestrutura",desc:"Como dispositivos se comunicam, protocolos, endereçamento, DNS, HTTP/HTTPS e fundamentos de tráfego.",details:"Aprender a interpretar redes e protocolos, com exercícios de análise em ambientes de estudo."},{title:"Linux e terminal",tag:"Ferramentas",desc:"Familiarização com sistema, terminal, permissões, arquivos, processos e administração básica.",details:"Praticar comandos e entender permissões, usuários, processos e registros de sistema."},{title:"Segurança web",tag:"Aplicações",desc:"Princípios de desenvolvimento seguro, validação, sessões, controle de acesso e riscos comuns.",details:"Estudar vulnerabilidades de forma conceitual e praticar somente em aplicações próprias ou labs autorizados."}].map((item,index)=><article className={`cyber-card ${cyberOpen===index?"expanded":""}`} key={item.title}>
+                <button className="cyber-card-toggle" onClick={()=>setCyberOpen(cyberOpen===index?-1:index)} aria-expanded={cyberOpen===index}><span className="cyber-number">0{index+1}</span><span className="cyber-title"><small>{item.tag}</small><strong>{item.title}</strong></span><span className="cyber-expand">{cyberOpen===index?"−":"+"}</span></button>
+                <p>{item.desc}</p>{cyberOpen===index&&<div className="cyber-details"><strong>Meu foco:</strong> {item.details}</div>}
+              </article>)}
+            </div>
+            <div className="cyber-note"><Icon name="shield" size={21}/><span>Aprendizado responsável: prática em laboratórios, projetos próprios e sistemas onde tenho autorização.</span></div>
           </div>
         </section>
 
